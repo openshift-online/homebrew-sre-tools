@@ -1,8 +1,8 @@
 class Omc < Formula
   desc "OpenShift Must-Gather Client"
   homepage "https://github.com/gmeghnag/omc"
-  url "https://github.com/gmeghnag/omc/archive/refs/tags/v3.20.0.tar.gz"
-  sha256 "37bf5e04706e801706b010e706d76cadb3f57ad568c7f1efaa66b3d1b8d15417"
+  url "https://github.com/gmeghnag/omc/archive/refs/tags/v3.20.1.tar.gz"
+  sha256 "1e7a4edbd0529bc958fb647749a8f277d7d3f482bf1bcb628a28d09fe1d61c9a"
   license "Apache-2.0"
   head "https://github.com/gmeghnag/omc.git", branch: "main"
 
