@@ -7,7 +7,9 @@ class RhAwsSamlLogin < Formula
   sha256 "656a58c2661367459300a9a6f6704ac74028c07a59e3f3db9a5d07e852698719"
   license "MIT"
 
+  depends_on "rust" => :build # for pydantic-core (maturin)
   depends_on "python@3.14"
+  uses_from_macos "krb5"
   uses_from_macos "libxml2"
   uses_from_macos "libxslt"
 
@@ -22,13 +24,13 @@ class RhAwsSamlLogin < Formula
   end
 
   resource "boto3" do
-    url "https://files.pythonhosted.org/packages/fd/64/0753b9d533f66bbedf49d19e53292010c5e6a3bb9a9cf0aadeea3e6b04aa/boto3-1.44.13.tar.gz"
-    sha256 "879de3341ade5abc796bb5835130882f97a041f24f2bc4ee9bc1febd57cb2552"
+    url "https://files.pythonhosted.org/packages/40/8e/472c0a53a6b486096d699fd1b7470e1a799b68507827837df4c7364289a8/boto3-1.44.17.tar.gz"
+    sha256 "80d1c0e1df3194d3c4ef1cddec3eaa9a1cb05ac8b3d71f4551ee817334c6ca3a"
   end
 
   resource "botocore" do
-    url "https://files.pythonhosted.org/packages/ca/34/8525d2d4e72bbd7987882f22b5a9579ce914970ce1656f18e77f29cc52ae/botocore-1.44.13.tar.gz"
-    sha256 "9e5684e0cccc012ac2eb6db0bbf89617af3f369251aa89b02193789007c043d3"
+    url "https://files.pythonhosted.org/packages/b6/79/03635abae9b72f97dd13dd0b0a75f7bf20e44e7b6fa3770673d45d7cb8b7/botocore-1.44.17.tar.gz"
+    sha256 "3e1356f17ab45d2db18a34bfbf0a7830cd7997c30ef6e54d760d3eec58f49fcf"
   end
 
   resource "certifi" do
@@ -77,8 +79,8 @@ class RhAwsSamlLogin < Formula
   end
 
   resource "lxml" do
-    url "https://files.pythonhosted.org/packages/2e/42/3757a054edc6945e7934a1d8fff607eb8c105883f4ccdae5fc68e5dfab87/lxml-6.2.0.tar.gz"
-    sha256 "07f185a5757e24bef8ebfe1eeeae4ea903f0a168b647f2b9bd1c88193ca0c412"
+    url "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz"
+    sha256 "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6"
   end
 
   resource "markdown-it-py" do

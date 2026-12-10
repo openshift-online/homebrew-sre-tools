@@ -53,3 +53,15 @@ jobs:
       - run: brew test-bot --only-tap-syntax
       - run: brew test-bot --only-formulae
         if: github.event_name == 'pull_request'
+      # test-bot ignores install/test failures for formulae without bottles
+      # (this tap ships none), so its exit code stays 0 even when a formula
+      # fails to install. skipped_or_failed_formulae-<tag>.txt lists those
+      # formulae; fail the job if any are listed.
+      - name: Fail on skipped or failed formulae
+        if: github.event_name == 'pull_request'
+        run: |
+          if grep -qs '.' skipped_or_failed_formulae-*.txt; then
+            echo "::error::brew test-bot skipped or failed formulae:"
+            cat skipped_or_failed_formulae-*.txt
+            exit 1
+          fi
