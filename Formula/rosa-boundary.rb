@@ -3,9 +3,9 @@ class RosaBoundary < Formula
   homepage "https://github.com/openshift-online/rosa-boundary"
   # No versioned releases yet: stable is pinned to a main-branch commit and
   # should be re-pinned (url + version + sha256) until upstream starts tagging.
-  url "https://github.com/openshift-online/rosa-boundary/archive/313d440548801f103af8ddb3030e8167bd3d3d6d.tar.gz"
-  version "20261203-313d440"
-  sha256 "3160362ca1fa88d7d0a88da1758c30e3160e7671992373dde32e40b964c8c55b"
+  url "https://github.com/openshift-online/rosa-boundary.git",
+    revision: "0f4e38db1e89a235bd3df50b07b94363911d1bc1"
+  version "20261215"
   head "https://github.com/openshift-online/rosa-boundary.git", branch: "main"
 
   livecheck do
